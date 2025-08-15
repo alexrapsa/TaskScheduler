@@ -51,7 +51,6 @@
                 {
                     try
                     {
-                        // Simulate task execution - in production, this would be the actual task logic
                         await ExecuteTask(task);
                         await taskService.MarkAsExecutedAsync(task.Id);
                     
@@ -67,7 +66,6 @@
 
         private async Task ExecuteTask(Entities.ScheduledTask task)
         {
-            // Simulate task execution by writing to a log file
             var logMessage = $"[{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}] Executed Task: {task.Title} | Description: {task.Description ?? "No description"} | Scheduled: {task.ScheduledTime:yyyy-MM-dd HH:mm:ss}";
         
             var logPath = Path.Combine(Directory.GetCurrentDirectory(), "ExecutedTasks", "executed-tasks.log");
